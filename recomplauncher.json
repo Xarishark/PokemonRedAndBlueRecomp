@@ -1,0 +1,70 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "mstan/PokemonRedAndBlueRecomp",
+  "name": "Pokémon Red and Blue",
+  "inputs": [
+    {
+      "id": "red",
+      "label": "Your Pokémon Red cartridge dump (.gb), the English USA/Europe version.",
+      "help": "Unzipped and unmodified. Other languages and patched copies aren't supported.",
+      "formats": [{ "type": "file", "extensions": ["gb", "gbc"] }],
+      "dumps": [
+        { "name": "Pokémon Red (USA, Europe)", "size": 1048576, "crc32": "9f7fdd53" }
+      ]
+    },
+    {
+      "id": "blue",
+      "label": "Your Pokémon Blue cartridge dump (.gb), the English USA/Europe version.",
+      "help": "Unzipped and unmodified. Other languages and patched copies aren't supported.",
+      "formats": [{ "type": "file", "extensions": ["gb", "gbc"] }],
+      "dumps": [
+        { "name": "Pokémon Blue (USA, Europe)", "size": 1048576, "crc32": "d6da8a1a" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["gbcllr-run.exe"],
+    "args": ["--skip-launcher"],
+    "env": {
+      "GBCLLR_DIAGNOSTICS_DIR": "{data}/diagnostics",
+      "RECOMP_UI_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles"
+    }
+  },
+  "games": [
+    {
+      "id": "red",
+      "name": "Pokémon Red",
+      "console": "gb",
+      "inputs": ["red"],
+      "args": ["--rom", "{input:red}", "--profile", "{data}/red", "--save", "{data}/red/native.sav"],
+      "saves": ["{data}/red/native.sav", "{data}/red/linked-native.sav", "{data}/red/states"]
+    },
+    {
+      "id": "blue",
+      "name": "Pokémon Blue",
+      "console": "gb",
+      "inputs": ["blue"],
+      "args": ["--rom", "{input:blue}", "--profile", "{data}/blue", "--save", "{data}/blue/native.sav"],
+      "saves": ["{data}/blue/native.sav", "{data}/blue/linked-native.sav", "{data}/blue/states"]
+    }
+  ],
+  "settings": [
+    {
+      "id": "launch",
+      "label": "Start",
+      "help": "Play goes straight into the game, or opens the game's own window first. Use that window once to choose a controller: until then the game is played on the keyboard.",
+      "in": "args",
+      "choices": [
+        { "label": "Straight into the game", "args": [] },
+        { "label": "The game's own window first", "args": ["--launcher"] }
+      ]
+    }
+  ],
+  "folders": {
+    "logs": [{ "path": "{data}/diagnostics" }]
+  },
+  "actions": [
+    { "id": "logs", "label": "Open Diagnostics Folder", "help": "Logs and the bug reports saved from the game's menu.", "open": "logs" }
+  ]
+}
