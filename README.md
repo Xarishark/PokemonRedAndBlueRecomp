@@ -1,5 +1,7 @@
 # Pokémon Red and Blue
 
+<a href="https://recomplauncher.com/game/pokemonredandbluerecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 <img src="assets/boxart/red.png" alt="Pokémon Red boxart" width="200"> <img src="assets/boxart/blue.png" alt="Pokémon Blue boxart" width="200">
 
 Pokémon Red and Blue on the shared **gbcllr** engine. This is the existing game repository with its history retained. It previously used a gb-recompiled fork (releases up to v0.1.1); the default branch now builds against the pinned gbcllr engine.
