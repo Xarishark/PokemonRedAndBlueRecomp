@@ -38,7 +38,8 @@
       "console": "gb",
       "inputs": ["red"],
       "args": ["--rom", "{input:red}", "--profile", "{data}/red", "--save", "{data}/red/native.sav"],
-      "saves": ["{data}/red/native.sav", "{data}/red/linked-native.sav", "{data}/red/states"]
+      "saves": ["{data}/red/native.sav", "{data}/red/linked-native.sav", "{data}/red/states"],
+      "opens": "game"
     },
     {
       "id": "blue",
@@ -46,7 +47,8 @@
       "console": "gb",
       "inputs": ["blue"],
       "args": ["--rom", "{input:blue}", "--profile", "{data}/blue", "--save", "{data}/blue/native.sav"],
-      "saves": ["{data}/blue/native.sav", "{data}/blue/linked-native.sav", "{data}/blue/states"]
+      "saves": ["{data}/blue/native.sav", "{data}/blue/linked-native.sav", "{data}/blue/states"],
+      "opens": "game"
     }
   ],
   "settings": [
